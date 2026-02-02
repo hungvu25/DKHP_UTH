@@ -1,0 +1,25 @@
+{
+  "name": "dkhp-tool",
+  "version": "1.0.0",
+  "description": "Tool Đăng Ký Học Phần - UTH",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "dkhp",
+    "uth",
+    "course-registration"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.22.1",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool Đăng Ký Học Phần - UTH</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-graduation-cap"></i> Tool Đăng Ký Học Phần</h1>
+                <div id="autoLoginStatus" class="auto-login-status hidden" title="Auto Login đang chạy">
+                    <i class="fas fa-sync-alt fa-spin"></i>
+                    <span>Auto Login</span>
+                </div>
+                <div class="auth-section">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-auth-mode="token">
+                            <i class="fas fa-key"></i> Token
+                        </button>
+                        <button class="auth-tab" data-auth-mode="login">
+                            <i class="fas fa-user"></i> Đăng Nhập
+                        </button>
+                    </div>
+                    
+                    <!-- Token Mode -->
+                    <div id="tokenAuth" class="auth-mode active">
+                        <input type="text" id="authToken" placeholder="Nhập Bearer Token" class="token-input">
+                        <button id="saveTokenBtn" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Lưu Token
+                        </button>
+                    </div>
+                    
+                    <!-- Login Mode -->
+                    <div id="loginAuth" class="auth-mode">
+                        <input type="text" id="username" placeholder="Tên đăng nhập" class="token-input">
+                        <input type="password" id="password" placeholder="Mật khẩu" class="token-input">
+                        <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); cursor: pointer;">
+                            <input type="checkbox" id="rememberPassword" checked style="cursor: pointer;">
+                            <span>Nhớ mật khẩu để tự động đăng nhập</span>
+                        </label>
+                        <button id="loginBtn" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Đăng Nhập
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Chọn Đợt Đăng Ký</h3>
+                    <button id="loadDotsBtn" class="btn btn-secondary btn-block">
+                        <i class="fas fa-sync"></i> Tải Đợt Đăng Ký
+                    </button>
+                    <select id="dotSelect" class="select-input" disabled>
+                        <option value="">-- Chọn đợt --</option>
+                    </select>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-book"></i> Danh Mục</h3>
+                    <nav class="nav-menu">
+                        <button class="nav-item active" data-view="registered">
+                            <i class="fas fa-check-circle"></i> Đã Đăng Ký
+                        </button>
+                        <button class="nav-item" data-view="available">
+                            <i class="fas fa-list"></i> Học Phần Mới
+                        </button>
+                        <button class="nav-item" data-view="search">
+                            <i class="fas fa-search"></i> Tìm & Đăng Ký
+                        </button>
+                        <button class="nav-item" data-view="batch">
+                            <i class="fas fa-tasks"></i> Đăng Ký Nhiều Môn
+                        </button>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <section class="content-area">
+                <!-- Loading Indicator -->
+                <div id="loadingIndicator" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Đang tải...</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-message hidden"></div>
+
+                <!-- View: Đã Đăng Ký -->
+                <div id="registeredView" class="view active">
+                    <div class="view-header">
+                        <h2><i class="fas fa-check-circle"></i> Học Phần Đã Đăng Ký</h2>
+                        <button id="refreshRegisteredBtn" class="btn btn-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div id="registeredList" class="card-list"></div>
+                </div>
+
+                <!-- View: Học Phần Mới -->
+                <div id="availableView" class="view">
+                    <div class="view-header">
+                        <h2><i class="fas fa-list"></i> Học Phần Học Mới</h2>
+                        <button id="refreshAvailableBtn" class="btn btn-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="searchAvailableInput" placeholder="Tìm kiếm học phần..." class="search-input">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <div id="availableList" class="card-list"></div>
+                </div>
+
+                <!-- View: Tìm & Đăng Ký -->
+                <div id="searchView" class="view">
+                    <div class="view-header">
+                        <h2><i class="fas fa-search"></i> Tìm & Đăng Ký Học Phần</h2>
+                    </div>
+                    <div class="search-form">
+                        <div class="form-group">
+                            <label><i class="fas fa-barcode"></i> Mã Học Phần</label>
+                            <input type="text" id="searchMaHocPhan" placeholder="VD: 0104080102" class="form-input">
+                        </div>
+                        <button id="searchClassesBtn" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Tìm Lớp Học Phần
+                        </button>
+                    </div>
+                    <div id="searchResults" class="card-list"></div>
+                </div>
+
+                <!-- View: Đăng Ký Nhiều Môn -->
+                <div id="batchView" class="view">
+                    <div class="view-header">
+                        <h2><i class="fas fa-tasks"></i> Đăng Ký Nhiều Môn</h2>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin-top: 8px;">
+                            Chọn các môn học và lớp, sau đó bấm "Bắt Đầu" để tự động đăng ký tất cả
+                        </p>
+                    </div>
+                    
+                    <div class="batch-controls" style="display: flex; gap: 12px; margin-bottom: 20px; align-items: center;">
+                        <button id="loadBatchSubjectsBtn" class="btn btn-secondary">
+                            <i class="fas fa-sync"></i> Tải Danh Sách Môn
+                        </button>
+                        <button id="startBatchRegisterBtn" class="btn btn-success" disabled>
+                            <i class="fas fa-play"></i> Bắt Đầu Đăng Ký (<span id="batchSelectedCount">0</span> lớp)
+                        </button>
+                        <button id="stopBatchRegisterBtn" class="btn btn-danger" style="display: none;">
+                            <i class="fas fa-stop"></i> Dừng Tất Cả
+                        </button>
+                    </div>
+
+                    <div id="batchSubjectsList" class="batch-subjects-list">
+                        <!-- Subjects will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Class Details -->
+    <div id="classModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Chi Tiết Lớp Học Phần</h3>
+                <button class="modal-close" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="classModalBody">
+                <!-- Content will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button id="registerClassBtn" class="btn btn-success">
+                    <i class="fas fa-check"></i> Đăng Ký
+                </button>
+                <button class="btn btn-secondary" id="cancelModalBtn">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
