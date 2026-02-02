@@ -8,6 +8,10 @@
 <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" />
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
 
+<br/><br/>
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-❤️-ff69b4?style=for-the-badge)](https://github.com/sponsors/hungvu25)
+
 </div>
 
 ---
@@ -74,7 +78,6 @@ http://localhost:3000
 <summary><b>👉 Click để xem chi tiết</b></summary>
 
 #### 1️⃣ Chuyển sang tab "Đăng Nhập"
-![Login Tab](https://via.placeholder.com/600x100/4CAF50/FFFFFF?text=Click+vào+tab+Đăng+Nhập)
 
 #### 2️⃣ Nhập thông tin
 ```
@@ -136,33 +139,15 @@ http://localhost:3000
 
 #### 📋 Xem học phần đã đăng ký
 
-<table>
-<tr>
-<td width="30%">
-<img src="https://via.placeholder.com/150/2196F3/FFFFFF?text=Đã+Đăng+Ký" />
-</td>
-<td width="70%">
-
 **Các bước thực hiện:**
 1. Click menu "**Đã Đăng Ký**" bên trái
 2. Xem danh sách học phần đã đăng ký
 3. Xem chi tiết: mã HP, tên HP, số tín chỉ, lịch học
 4. Click "**Hủy Đăng Ký**" nếu muốn hủy
 
-</td>
-</tr>
-</table>
-
 ---
 
 #### 🆕 Xem học phần học mới
-
-<table>
-<tr>
-<td width="30%">
-<img src="https://via.placeholder.com/150/FF9800/FFFFFF?text=Học+Phần+Mới" />
-</td>
-<td width="70%">
 
 **Các bước thực hiện:**
 1. Click menu "**Học Phần Mới**"
@@ -170,20 +155,9 @@ http://localhost:3000
 3. Dùng ô tìm kiếm để lọc học phần
 4. Click "**Tìm Lớp**" để xem các lớp có sẵn
 
-</td>
-</tr>
-</table>
-
 ---
 
 #### 🔍 Tìm kiếm và đăng ký học phần
-
-<table>
-<tr>
-<td width="30%">
-<img src="https://via.placeholder.com/150/4CAF50/FFFFFF?text=Tìm+&+Đăng+Ký" />
-</td>
-<td width="70%">
 
 **Các bước thực hiện:**
 1. Click menu "**Tìm & Đăng Ký**"
@@ -193,30 +167,6 @@ http://localhost:3000
 5. Click nút "**Đăng Ký**"
 6. Nhập **reCAPTCHA** nếu được yêu cầu
 7. Xác nhận đăng ký
-
-</td>
-</tr>
-</table>
-
----
-
-### 🤖 Xử lý reCAPTCHA
-
-Khi đăng ký học phần, hệ thống có thể yêu cầu xác minh reCAPTCHA:
-
-#### Cách 1: Sử dụng tính năng tự động (Khuyên dùng)
-```
-✅ Tool sẽ tự động lấy reCAPTCHA từ portal
-✅ Không cần thao tác thủ công
-✅ Nhanh và chính xác
-```
-
-#### Cách 2: Lấy thủ công
-1. 🌐 Mở [portal.ut.edu.vn](https://portal.ut.edu.vn/dang-ky-hoc-phan)
-2. ⌨️ Nhấn `F12` → Tab **Console**
-3. 📝 Gõ lệnh: `grecaptcha.getResponse()`
-4. 📋 Copy kết quả
-5. 📌 Paste vào ô "g-recaptcha-response"
 
 ---
 
@@ -271,9 +221,7 @@ Khi đăng ký học phần, hệ thống có thể yêu cầu xác minh reCAPTC
 
 ## 🛠️ Hỗ trợ
 
-- 📧 Email: support@example.com
-- 💬 Facebook: [UTH Support Group](https://facebook.com)
-- 🐛 Báo lỗi: [GitHub Issues](https://github.com)
+- � Báo lỗi: [GitHub Issues](https://github.com/hungvu25/DKHP_UTH/issues)
 
 ---
 
@@ -292,10 +240,6 @@ Khi đăng ký học phần, hệ thống có thể yêu cầu xác minh reCAPTC
 Made with ❤️ by UTH Students
 
 </div>
-4. `GET /api/v1/dkhp/getLopHocPhanChoDangKy?idDot={id}&maHocPhan={ma}&...` - Tìm lớp học phần
-5. `GET /api/v1/dkhp/getLopHocPhanDetail?idLopHocPhan={id}` - Chi tiết lớp học phần
-6. `POST /api/v1/dkhp/dangKyLopHocPhan?idLopHocPhan={id}&g-recaptcha-response={token}` - Đăng ký
-7. `DELETE /api/v1/dkhp/huyDangKy?idDangKy={id}` - Hủy đăng ký
 
 ## Lưu ý
 
